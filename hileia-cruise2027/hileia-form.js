@@ -30,9 +30,7 @@
     .then(async response => {
       if (!response.ok) throw new Error();
       const settings = await response.json();
-      if (settings.live) {
-        document.querySelector('#hileia-mode').textContent = 'Nossa equipe entrará em contato com você.';
-      }
+      if (!settings.live) document.querySelector('#hileia-mode').textContent = 'Prévia · envio simulado.';
     })
     .then(() => true, () => {
       document.querySelector('#hileia-mode').textContent = 'Envio temporariamente indisponível.';
@@ -46,6 +44,11 @@
     const payload = Object.fromEntries(data);
     payload.interests = data.getAll('interests');
     payload.attribution = attribution;
+    if (!payload.firstName.trim()) {
+      show('Preencha seu nome para continuar.', true);
+      form.elements.firstName.focus();
+      return;
+    }
     const digits = payload.phone.replace(/\D/g, '');
     const international = payload.phone.trim().startsWith('+');
     if (!/^[+() .\d-]+$/.test(payload.phone.trim()) || payload.phone.trim().slice(1).includes('+') ||

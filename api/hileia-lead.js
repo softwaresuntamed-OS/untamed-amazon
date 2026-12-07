@@ -36,6 +36,7 @@ function validate(body) {
     if (typeof value !== 'string' || value.length > max || /[\u0000-\u001f\u007f]/.test(value)) return null;
     if (value.trim()) contact[key] = value.trim();
   }
+  if (!contact.firstName) return null;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email ?? '')) return null;
   contact.email = contact.email.toLowerCase();
   if (contact.country && !/^[A-Z]{2}$/.test(contact.country)) return null;
@@ -110,7 +111,7 @@ export default async function handler(req, res) {
   }
   const lead = validate(req.body);
   if (!lead || req.body.website) {
-    return res.status(400).json({ message: 'Confira o e-mail, o telefone e os demais campos.' });
+    return res.status(400).json({ message: 'Confira o nome, o e-mail, o telefone e os demais campos.' });
   }
   if (!config.live) return res.status(200).json({ preview: true });
   if (req.headers.origin !== config.canonicalOrigin) {
