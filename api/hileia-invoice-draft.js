@@ -30,13 +30,11 @@ export default async function handler(req, res) {
     HILEIA_INVOICE_GHL_TOKEN: token,
     HILEIA_GHL_LOCATION_ID: locationId,
     HILEIA_INVOICE_QA_CONTACT_ID: qaContactId,
-    HILEIA_INVOICE_LIVE: liveSetting,
     HILEIA_REDIS_KV_REST_API_URL: redisUrl,
     HILEIA_REDIS_KV_REST_API_TOKEN: redisToken
   } = process.env;
-  const live = liveSetting === 'true';
   if (!secret || !token || !locationId || !redisUrl?.startsWith('https://') ||
-      !redisToken || (!live && !qaContactId)) {
+      !redisToken || !qaContactId) {
     return res.status(503).json({ error: 'not_configured' });
   }
   if (!authenticated(req.headers.authorization, secret)) {
@@ -47,7 +45,7 @@ export default async function handler(req, res) {
       typeof estimateNumber !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(estimateNumber)) {
     return res.status(400).json({ error: 'invalid_event' });
   }
-  if (!live && contactId !== qaContactId) {
+  if (contactId !== qaContactId) {
     return res.status(403).json({ error: 'test_contact_only' });
   }
 
@@ -84,7 +82,7 @@ export default async function handler(req, res) {
         const number = String(estimate.estimateNumber ?? '');
         const formatted = (estimate.estimateNumberPrefix ?? '') + number;
         if (estimate.altId === locationId && estimate.contactDetails?.id === contactId &&
-            estimate.estimateStatus === 'accepted' && estimate.liveMode === live &&
+            estimate.estimateStatus === 'accepted' && estimate.liveMode === false &&
             !estimate.deleted && number && [number, formatted].includes(estimateNumber)) {
           matches.push(estimate);
         }
@@ -123,7 +121,7 @@ export default async function handler(req, res) {
       }
     );
     if (!invoice?._id || invoice.status !== 'draft' || invoice.amountPaid !== 0 ||
-        invoice.liveMode !== live || invoice.total !== estimate.total ||
+        invoice.liveMode !== false || invoice.total !== estimate.total ||
         invoice.currency !== estimate.currency) {
       throw new Error('Unexpected invoice result');
     }
