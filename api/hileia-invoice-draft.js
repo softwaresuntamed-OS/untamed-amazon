@@ -1,6 +1,9 @@
 import { timingSafeEqual } from 'node:crypto';
 
 const highLevelOrigin = 'https://services.leadconnectorhq.com';
+const pipelineId = 'rhh6MKymaDlUzyyxBOE7';
+const acceptedStage = '66a83a54-0554-4e57-b695-c6144e6161b2';
+const billingStage = '85454ccb-f111-43de-b8f7-3b9bd2939344';
 
 function authenticated(header, secret) {
   if (typeof header !== 'string') return false;
@@ -40,9 +43,9 @@ export default async function handler(req, res) {
   if (!authenticated(req.headers.authorization, secret)) {
     return res.status(401).json({ error: 'unauthorized' });
   }
-  const { contactId, estimateNumber } = req.body ?? {};
+  const { contactId, opportunityId } = req.body ?? {};
   if (typeof contactId !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(contactId) ||
-      typeof estimateNumber !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(estimateNumber)) {
+      typeof opportunityId !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(opportunityId)) {
     return res.status(400).json({ error: 'invalid_event' });
   }
   if (contactId !== qaContactId) {
@@ -64,8 +67,40 @@ export default async function handler(req, res) {
     return data.result;
   };
 
+  const opportunityUrl = highLevelOrigin + '/opportunities/' + encodeURIComponent(opportunityId);
+  async function getOpportunity() {
+    const { opportunity } = await request(opportunityUrl, { headers: ghlHeaders });
+    if (opportunity?.id !== opportunityId || opportunity.contactId !== contactId ||
+        opportunity.pipelineId !== pipelineId) {
+      throw new Error('Unexpected opportunity');
+    }
+    return opportunity;
+  }
+
+  async function advanceOpportunity() {
+    const opportunity = await getOpportunity();
+    if (opportunity.pipelineStageId === billingStage) return;
+    if (opportunity.pipelineStageId !== acceptedStage || opportunity.status !== 'open') {
+      throw new Error('Opportunity is no longer in the accepted stage');
+    }
+    const result = await request(opportunityUrl, {
+      method: 'PUT',
+      headers: ghlHeaders,
+      body: JSON.stringify({ pipelineStageId: billingStage })
+    });
+    if (result.opportunity?.pipelineStageId !== billingStage) {
+      throw new Error('Could not confirm the new opportunity stage');
+    }
+  }
+
+  let draftRecorded = false;
   let claimed = false;
   try {
+    const opportunity = await getOpportunity();
+    if (opportunity.status !== 'open' ||
+        ![acceptedStage, billingStage].includes(opportunity.pipelineStageId)) {
+      return res.status(409).json({ error: 'unexpected_opportunity_stage' });
+    }
     const matches = [];
     const limit = 50;
     for (let offset = 0; ; offset += limit) {
@@ -79,11 +114,9 @@ export default async function handler(req, res) {
         throw new Error('Invalid estimate list');
       }
       for (const estimate of page.estimates) {
-        const number = String(estimate.estimateNumber ?? '');
-        const formatted = (estimate.estimateNumberPrefix ?? '') + number;
         if (estimate.altId === locationId && estimate.contactDetails?.id === contactId &&
             estimate.estimateStatus === 'accepted' && estimate.liveMode === false &&
-            !estimate.deleted && number && [number, formatted].includes(estimateNumber)) {
+            !estimate.deleted && estimate.opportunityDetails?.opportunityId === opportunityId) {
           matches.push(estimate);
         }
       }
@@ -101,11 +134,15 @@ export default async function handler(req, res) {
 
     // Keep the claim if the upstream write is ambiguous. Reconcile it before retrying.
     const key = ['hileia', 'invoice-draft', locationId, estimate._id].join(':');
-    const claim = await redis(['SET', key, 'pending', 'NX']);
+    const claim = opportunity.pipelineStageId === acceptedStage
+      ? await redis(['SET', key, 'pending', 'NX'])
+      : null;
     if (claim === null) {
       const existing = await redis(['GET', key]);
       if (typeof existing === 'string' && existing.startsWith('draft:')) {
-        return res.status(200).json({ status: 'draft', duplicate: true });
+        draftRecorded = true;
+        await advanceOpportunity();
+        return res.status(200).json({ status: 'draft', duplicate: true, stage: 'awaiting_billing' });
       }
       return res.status(409).json({ error: 'conversion_pending_review' });
     }
@@ -128,9 +165,14 @@ export default async function handler(req, res) {
     if (await redis(['SET', key, 'draft:' + invoice._id, 'XX']) !== 'OK') {
       throw new Error('Could not record invoice');
     }
-    return res.status(201).json({ status: 'draft' });
+    draftRecorded = true;
+    await advanceOpportunity();
+    return res.status(201).json({ status: 'draft', stage: 'awaiting_billing' });
   } catch (error) {
     console.error('HILEIA invoice draft:', error.message);
-    return res.status(502).json({ error: claimed ? 'conversion_pending_review' : 'lookup_unavailable' });
+    const issue = draftRecorded ? 'stage_update_pending'
+      : claimed ? 'conversion_pending_review'
+      : 'lookup_unavailable';
+    return res.status(502).json({ error: issue });
   }
 }
