@@ -31,8 +31,8 @@ export default async function handler(req, res) {
     HILEIA_GHL_LOCATION_ID: locationId,
     HILEIA_INVOICE_QA_CONTACT_ID: qaContactId,
     HILEIA_INVOICE_LIVE: liveSetting,
-    UPSTASH_REDIS_REST_URL: redisUrl,
-    UPSTASH_REDIS_REST_TOKEN: redisToken
+    HILEIA_REDIS_KV_REST_API_URL: redisUrl,
+    HILEIA_REDIS_KV_REST_API_TOKEN: redisToken
   } = process.env;
   const live = liveSetting === 'true';
   if (!secret || !token || !locationId || !redisUrl?.startsWith('https://') ||
