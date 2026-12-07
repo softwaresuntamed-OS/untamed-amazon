@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  --forest: #1b4339;
+  --deep: #13342c;
+  --paper: #f7f5ec;
+  --page: #e9e9df;
+  --ink: #223830;
+  --muted: #46594e;
+  --line: #aebcaf;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(22px, 5vw, 64px) 22px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 82% 0%, #fbfaf4, var(--page) 78%);
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+}
+.shell {
+  display: grid;
+  grid-template-columns: minmax(250px, .9fr) minmax(0, 1.5fr);
+  width: min(100%, 1120px);
+  border: 1px solid #d0d7c9;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 24px 70px #243e2526;
+}
+.brand-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 230px;
+  overflow: hidden;
+  background: var(--forest);
+}
+.river {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 50%;
+}
+.brand-panel::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #12342e64, #133b31a8 64%, #102f29dc);
+  content: "";
+}
+.brand {
+  display: block;
+  width: min(65%, 236px);
+  height: auto;
+}
+.card { min-width: 0; padding: clamp(27px, 4.1vw, 54px); }
+.card header { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #d2d8ca; }
+h1 {
+  margin: 0 0 7px;
+  color: var(--forest);
+  font: normal clamp(39px, 5vw, 59px)/1.02 var(--serif);
+  letter-spacing: -.037em;
+}
+p { margin: 0; }
+header p { max-width: 390px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.full { grid-column: 1 / -1; }
+label { display: grid; align-content: start; gap: 5px; min-width: 0; font-size: 14px; font-weight: 650; }
+label small { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
+input, select {
+  min-width: 0;
+  width: 100%;
+  height: 43px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--ink);
+  font: 400 16px/1.35 var(--sans);
+}
+input::placeholder { color: #657568; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #a43627; }
+:focus-visible { outline: 2px solid #2d6655; outline-offset: 2px; }
+fieldset { min-width: 0; margin: 17px 0 0; padding: 10px 0 0; border: 0; border-top: 1px solid #d2d8ca; }
+legend { padding: 0 11px 0 0; font: 23px/1.25 var(--serif); color: var(--forest); }
+.address { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.address label { grid-column: span 6; }
+.address .postal { grid-column: span 3; }
+.address .street { grid-column: span 6; }
+.address .number { grid-column: span 3; }
+.address .city { grid-column: span 7; }
+.address .state { grid-column: span 5; }
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 20px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--forest);
+  color: #fffdf4;
+  font: 650 15px/1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+button span { font-size: 20px; line-height: 1; }
+button:hover { background: var(--deep); }
+button:disabled { opacity: .7; cursor: wait; }
+.privacy { margin-top: 10px; color: var(--muted); font-size: 12px; }
+.privacy a { color: var(--forest); text-underline-offset: 2px; }
+.status:empty { display: none; }
+.status { margin-top: 10px; }
+.error { color: #882f22; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#success p + p { margin-top: 10px; }
+#success p { max-width: 420px; }
+@media (max-width: 780px) {
+  body { padding: 16px; }
+  .shell { display: block; max-width: 610px; border-radius: 17px; }
+  .brand-panel { min-height: 142px; }
+  .brand-panel::after { background: linear-gradient(115deg, #13362c9c, #123b31a6); }
+  .river { object-position: 52% 48%; }
+  .brand { width: clamp(145px, 38vw, 186px); }
+  .card { padding: 24px; }
+}
+@media (max-width: 480px) {
+  body { padding: 10px; }
+  .card { padding: 21px 17px 24px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .address { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .address label, .address .postal, .address .number, .address .city, .address .state { grid-column: auto; }
+  .address .postal, .address .street { grid-column: 1 / -1; }
+}
