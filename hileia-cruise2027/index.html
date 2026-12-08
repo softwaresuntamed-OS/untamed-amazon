@@ -13,33 +13,76 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="hileia-form.css">
   <link rel="stylesheet" href="hileia-page.css">
+  <link rel="stylesheet" href="hileia-redesign.css">
   <script src="hileia-form.js" defer></script>
   <script src="hileia-page.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="headline">
-      <img class="hero-photo" src="assets/river.webp" alt="Rio cercado pela floresta amazônica, visto do alto" fetchpriority="high">
-      <header class="hero-nav frame">
-        <a href="#inicio" aria-label="HILEIA, início"><img class="brand" src="assets/logo.png" alt="HILEIA"></a>
-        <nav aria-label="Navegação da página">
-          <a class="nav-detail" href="#roteiro">Roteiro</a>
-          <a class="nav-detail" href="#a-bordo">A bordo</a>
-          <a class="nav-cta" href="#interesse">Tenho interesse <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
-      <div class="hero-content frame">
+  <section class="hero" id="inicio" aria-labelledby="headline">
+    <img class="hero-photo" src="assets/river.webp" alt="Rio cercado pela floresta amazônica, visto do alto" fetchpriority="high">
+    <header class="hero-nav frame">
+      <a href="#inicio" aria-label="HILEIA, início"><img class="brand" src="assets/logo.png" alt="HILEIA"></a>
+      <nav aria-label="Navegação da página">
+        <a class="nav-detail" href="#roteiro">Roteiro</a>
+        <a class="nav-detail" href="#a-bordo">A bordo</a>
+        <a class="nav-cta" href="#hileia-form">Tenho interesse</a>
+      </nav>
+    </header>
+    <div class="hero-grid frame">
+      <div>
         <p class="eyebrow">16 a 20 de maio de 2027 · Amazônia</p>
         <h1 id="headline">Cinco dias no<br><em>tempo da floresta.</em></h1>
         <p class="hero-description">Uma viagem para 12 mulheres pelo Rio Negro e Anavilhanas, com quatro noites a bordo do Untamed Amazon.</p>
-        <div class="hero-actions">
-          <a class="button" href="#interesse">Quero conhecer a HILEIA <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="#roteiro">Ver o roteiro <span aria-hidden="true">↓</span></a>
+        <div class="hero-facts">
+          <span>5 dias · 4 noites</span>
+          <span>Só entre mulheres</span>
+          <span>Tudo incluído</span>
         </div>
+        <p class="hero-scarcity"><span class="vagas-dot" aria-hidden="true"></span><strong>São apenas 12 lugares, numa única data</strong> — 16 a 20 de maio de 2027, sem nova data prevista. Deixe seus dados ao lado e a equipe chama você para conversar, sem compromisso.</p>
       </div>
-      <div class="hero-foot frame">Embarque e desembarque em Manaus</div>
-    </section>
+      <form class="hileia-form" id="hileia-form" action="/api/hileia-lead" method="post" aria-labelledby="hileia-form-title">
+  <h3 id="hileia-form-title">Seu lugar <em>a bordo.</em></h3>
+  <p class="form-lead">Lista de interesse — sem pagamento, sem compromisso. É só o início de uma conversa.</p>
+  <div class="hileia-fields">
+    <label><span>Nome *</span><input name="firstName" autocomplete="given-name" required maxlength="80" placeholder="Seu primeiro nome"></label>
+    <label>Sobrenome<input name="lastName" autocomplete="family-name" maxlength="80" placeholder="Seu sobrenome"></label>
+    <label><span>Telefone *</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30" placeholder="+55 (00) 00000-0000" aria-describedby="hileia-phone-note"></label>
+    <label><span>E-mail *</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Seu melhor e-mail"></label>
+    <label>Cidade<input name="city" autocomplete="address-level2" maxlength="100" placeholder="Sua cidade"></label>
+    <label>País<select name="country" id="country" autocomplete="country"><option value="">Selecione seu país</option></select></label>
+  </div>
+  <p class="hileia-note" id="hileia-phone-note">Para números internacionais, inclua + e o código do país.</p>
+  <fieldset>
+    <legend>O que mais te atrai nessa experiência?</legend>
+    <div class="hileia-interests">
+      <label><input type="checkbox" name="interests" value="Conexão com a natureza"> Conexão com a natureza</label>
+      <label><input type="checkbox" name="interests" value="Descanso"> Descanso</label>
+      <label><input type="checkbox" name="interests" value="Novas experiências"> Novas experiências</label>
+    </div>
+  </fieldset>
+  <div class="hileia-trap" aria-hidden="true"><label>Site<input name="website" autocomplete="off" tabindex="-1"></label></div>
+  <button type="submit">Quero conhecer a HILEIA<span aria-hidden="true">→</span></button>
+  <p id="hileia-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="hileia-note hileia-meta">A equipe HILEIA entrará em contato para conversar sobre disponibilidade e reserva.</p>
+  <p class="hileia-note hileia-meta" id="hileia-mode"></p>
+  <p class="hileia-note hileia-meta hileia-legal"><a href="https://www.u-amazon.com/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a></p>
+  <noscript><p class="hileia-note">Ative o JavaScript para usar o formulário.</p></noscript>
+</form>
+    </div>
+    <div class="hero-foot frame"><span>Embarque e desembarque em Manaus</span><a href="#roteiro">Ver o roteiro ↓</a></div>
+  </section>
+
+  <div class="strip" aria-label="A experiência em números">
+    <div class="frame strip-grid">
+      <div class="stat"><strong>5</strong><span>dias</span></div>
+      <div class="stat"><strong>4</strong><span>noites</span></div>
+      <div class="stat"><strong>12</strong><span>mulheres</span></div>
+      <div class="stat"><strong>8</strong><span>suítes</span></div>
+      <div class="stat"><strong>1</strong><span>data · 2027</span></div>
+    </div>
+  </div>
 
     <section class="section frame highlights" id="convite" aria-labelledby="highlights-title">
       <div class="section-head">
@@ -65,45 +108,35 @@
       </div>
     </section>
 
+  <section class="section frame fit" aria-labelledby="fit-title">
+    <p class="eyebrow">Para quem é</p>
+    <h2 id="fit-title">Um círculo pequeno, <em>feito para caber você.</em></h2>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <h3>Esta jornada é para você que…</h3>
+        <ul>
+          <li><span><strong>Quer cinco dias no seu tempo</strong> — sem hora marcada, sem precisar dar conta de ninguém.</span></li>
+          <li><span><strong>Topa estar em boa companhia</strong> — um grupo de 12 mulheres, recebido por Sarah e Pamela do embarque ao desembarque.</span></li>
+          <li><span><strong>Quer conhecer a Amazônia de dentro</strong> — comunidades, botos, igarapés e praias de rio, com quem vive o território.</span></li>
+          <li><span><strong>Quer práticas com liberdade</strong> — yoga, respiração, cacau e rodas são convites, nunca obrigações.</span></li>
+          <li><span><strong>Pensa em vir sozinha — ou com uma amiga</strong> — a equipe organiza a configuração da suíte com você na conversa.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
     <section class="interest" id="interesse" aria-labelledby="interest-title">
       <div class="wrap">
         <div class="interest-intro" id="seu-lugar">
           <span class="eyebrow">Seu próximo passo</span>
           <h2 id="interest-title">Vamos conversar<br><em>sobre a sua jornada?</em></h2>
-          <p class="interest-description">Deixe seu contato para saber mais sobre a viagem, a disponibilidade e as condições de reserva.</p>
-          <div class="interest-price">
-            <strong>R$ 35.000</strong>
-            <span>por pessoa · refeições e bebidas a bordo incluídas</span>
-          </div>
           <p class="interest-date">16 — 20 maio 2027 · 12 mulheres</p>
         </div>
-        <form class="hileia-form" id="hileia-form" action="/api/hileia-lead" method="post" aria-labelledby="hileia-form-title">
-  <h3 id="hileia-form-title">Seu lugar <em>a bordo.</em></h3>
-  <div class="hileia-fields">
-    <label><span>Nome *</span><input name="firstName" autocomplete="given-name" required maxlength="80" placeholder="Seu primeiro nome"></label>
-    <label>Sobrenome<input name="lastName" autocomplete="family-name" maxlength="80" placeholder="Seu sobrenome"></label>
-    <label><span>Telefone *</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30" placeholder="+55 (00) 00000-0000" aria-describedby="hileia-phone-note"></label>
-    <label><span>E-mail *</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Seu melhor e-mail"></label>
-    <label>Cidade<input name="city" autocomplete="address-level2" maxlength="100" placeholder="Sua cidade"></label>
-    <label>País<select name="country" autocomplete="country"><option value="">Selecione seu país</option></select></label>
-  </div>
-  <p class="hileia-note" id="hileia-phone-note">Para números internacionais, inclua + e o código do país.</p>
-  <fieldset>
-    <legend>O que mais te atrai nessa experiência?</legend>
-    <div class="hileia-interests">
-      <label><input type="checkbox" name="interests" value="Conexão com a natureza"> Conexão com a natureza</label>
-      <label><input type="checkbox" name="interests" value="Descanso"> Descanso</label>
-      <label><input type="checkbox" name="interests" value="Novas experiências"> Novas experiências</label>
-    </div>
-  </fieldset>
-  <div class="hileia-trap" aria-hidden="true"><label>Site<input name="website" autocomplete="off" tabindex="-1"></label></div>
-  <button type="submit">Quero conhecer a HILEIA<span aria-hidden="true">→</span></button>
-  <p id="hileia-status" role="status" aria-live="polite" aria-atomic="true"></p>
-  <p class="hileia-note hileia-meta">A equipe HILEIA entrará em contato para conversar sobre disponibilidade e reserva.</p>
-  <p class="hileia-note hileia-meta" id="hileia-mode"></p>
-  <p class="hileia-note hileia-meta hileia-legal"><a href="https://www.u-amazon.com/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a></p>
-  <noscript><p class="hileia-note">Ative o JavaScript para usar o formulário.</p></noscript>
-</form>
+        <div class="hileia-form interest-card">
+          <h3>Seu próximo <em>passo.</em></h3>
+          <p>Deixe seu contato para receber os detalhes da viagem. A equipe HILEIA entrará em contato para conversar sobre disponibilidade e reserva.</p>
+          <a class="button" href="#hileia-form">Quero conhecer a HILEIA <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
@@ -161,20 +194,28 @@
           <details><summary><strong>Como funciona a reserva?</strong></summary><p>A vaga é garantida com sinal de 50%. O saldo é pago até 60 dias antes da viagem. O parcelamento é em até 6 vezes sem juros no cartão. Consulte a equipe sobre descontos à vista.</p></details>
           <details><summary><strong>O que fica à parte?</strong></summary><p>Voo até Manaus, compras nas comunidades e gorjetas.</p></details>
           <details><summary><strong>O roteiro pode mudar?</strong></summary><p>O nível do rio e as condições da navegação podem alterar algumas paradas.</p></details>
+          <details><summary><strong>Posso ir sozinha?</strong></summary><p>Pode — Sarah e Pamela recebem o grupo de 12 mulheres e conduzem a experiência do embarque ao desembarque, e as rodas e práticas são feitas em grupo. Se preferir vir com uma amiga, a equipe organiza a melhor configuração de suíte com você na conversa.</p></details>
+          <details><summary><strong>Preciso ter experiência com yoga ou meditação?</strong></summary><p>Não. As práticas conduzidas por Bruna (yoga) e Thainá (respiração e práticas sensoriais) são convites para todos os níveis — e são sempre opcionais.</p></details>
+          <details><summary><strong>É uma experiência religiosa?</strong></summary><p>Não. A roda do cacau é uma vivência sensorial e de conversa — cacau amazônico bebido devagar, ao cair da tarde — e as práticas de respiração são convites ao descanso, não rituais de uma religião.</p></details>
+          <details><summary><strong>Tenho restrição alimentar ou uma condição de saúde. Posso ir?</strong></summary><p>Conte com a conversa antes de decidir: ela serve exatamente para alinhar necessidades com a equipe — a cozinha é a bordo, com menu da chef Miss Saad, e a equipe apresenta as condições e recomendações antes de qualquer sinal.</p></details>
+          <details><summary><strong>Como chego a Manaus?</strong></summary><p>O aéreo até Manaus é à parte. O embarque e o desembarque são em Manaus, com desembarque previsto para até as 12h do dia 20 de maio — na conversa, a equipe orienta você sobre os horários que funcionam melhor para o roteiro.</p></details>
+          <details><summary><strong>O que acontece depois que eu deixo meus dados?</strong></summary><p>Nada é cobrado e nenhuma vaga é reservada automaticamente. A equipe entra em contato, envia os detalhes completos da jornada e conversa com você sobre dúvidas e disponibilidade. Só depois dessa conversa — se fizer sentido para você — a vaga é garantida com o sinal de 50%.</p></details>
+          <details><summary><strong>E se eu precisar cancelar ou transferir minha vaga?</strong></summary><p>As condições completas de cancelamento e transferência são apresentadas pela equipe na conversa, antes de qualquer pagamento. Peça por elas, leia com calma e só então decida — é para isso que a conversa existe.</p></details>
         </div>
       </div>
     </section>
 
-    <footer class="closing">
-      <div class="frame closing-inner">
-        <div>
-          <p class="eyebrow">16 a 20 de maio de 2027</p>
-          <h2>Seu lugar <em>a bordo.</em></h2>
-        </div>
-        <a class="button" href="#interesse">Quero conhecer a HILEIA <span aria-hidden="true">↑</span></a>
+  <footer class="closing">
+    <div class="frame closing-inner">
+      <div>
+        <p class="eyebrow">16 a 20 de maio de 2027</p>
+        <h2>Seu lugar <em>a bordo.</em></h2>
       </div>
-    </footer>
-  </main>
-  <aside class="mobile-dock" aria-label="Contato rápido"><a class="button" href="#interesse">Quero conhecer a HILEIA <span aria-hidden="true">→</span></a></aside>
+      <a class="button" href="#hileia-form">Quero conhecer a HILEIA <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</main>
+<aside class="mobile-dock" aria-label="Contato rápido"><a class="button" href="#hileia-form">Quero conhecer a HILEIA</a></aside>
+
 </body>
 </html>
