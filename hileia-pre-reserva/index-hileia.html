@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Lista de interesse do HILEIA, cruzeiro de luxo. Deixe seus dados e receba as orientações para garantir sua prioridade.">
+  <title>Lista de interesse | HILEIA</title>
+  <link rel="stylesheet" href="form.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand-panel">
+      <img class="river" src="assets/rio-hileia.webp" width="750" height="506" alt="" fetchpriority="high">
+      <img class="brand" src="assets/hileia-logo.png" width="1020" height="420" alt="HILEIA">
+    </div>
+    <section class="card" aria-labelledby="title">
+      <header>
+        <h1 id="title">Lista de interesse</h1>
+        <p>Compartilhe seus dados para receber, por e-mail, as orientações de pagamento do sinal que confirma seu lugar na lista de interesse do HILEIA.</p>
+      </header>
+      <noscript><p class="error">Ative o JavaScript para enviar o formulário.</p></noscript>
+      <form class="form" method="post" action="/api/pre-reserva" hidden>
+        <div class="grid">
+          <label class="full">Nome completo
+            <input name="fullName" autocomplete="name" maxlength="120" required>
+          </label>
+          <label>E-mail
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>Telefone com DDD
+            <input name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="(00) 00000-0000" required>
+          </label>
+          <label>CPF
+            <input name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Endereço</legend>
+          <div class="grid address">
+            <label class="postal">CEP
+              <input name="postalCode" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" required>
+            </label>
+            <label class="street">Rua ou avenida
+              <input name="street" maxlength="120" required>
+            </label>
+            <label class="number">Número
+              <input name="number" maxlength="16" required>
+            </label>
+            <label><span>Complemento <small>opcional</small></span>
+              <input name="complement" maxlength="80">
+            </label>
+            <label>Bairro
+              <input name="neighborhood" maxlength="80" required>
+            </label>
+            <label class="city">Cidade
+              <input name="city" autocomplete="address-level2" maxlength="80" required>
+            </label>
+            <label class="state">Estado
+              <select name="state" autocomplete="address-level1" required>
+                <option value="">Selecione</option>
+                <option value="AC">Acre</option><option value="AL">Alagoas</option>
+                <option value="AP">Amapá</option><option value="AM">Amazonas</option>
+                <option value="BA">Bahia</option><option value="CE">Ceará</option>
+                <option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option>
+                <option value="GO">Goiás</option><option value="MA">Maranhão</option>
+                <option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option>
+                <option value="MG">Minas Gerais</option><option value="PA">Pará</option>
+                <option value="PB">Paraíba</option><option value="PR">Paraná</option>
+                <option value="PE">Pernambuco</option><option value="PI">Piauí</option>
+                <option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option>
+                <option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option>
+                <option value="RR">Roraima</option><option value="SC">Santa Catarina</option>
+                <option value="SP">São Paulo</option><option value="SE">Sergipe</option>
+                <option value="TO">Tocantins</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <div class="trap" aria-hidden="true">
+          <label>Site<input name="website" autocomplete="off" tabindex="-1"></label>
+        </div>
+        <button type="submit">Solicitar meu lugar na lista de interesse <span aria-hidden="true">→</span></button>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        <p class="privacy">Seus dados serão tratados com discrição e usados para dar seguimento à sua inclusão na lista de interesse. Consulte nossa <a href="https://www.u-amazon.com/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</p>
+      </form>
+      <div id="success" tabindex="-1" hidden>
+        <p>Em breve, você receberá por e-mail as orientações para o pagamento do sinal de <strong>R$ 5.000,00</strong>.</p>
+        <p>Assim que o pagamento for conferido, a equipe HILEIA confirmará sua entrada na lista de interesse.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
